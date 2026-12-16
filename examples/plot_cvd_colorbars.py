@@ -7,6 +7,7 @@ This is an example of some of the CVD friendly colormaps in cmweather,
 and how to add them to your own plots.
 
 """
+
 print(__doc__)
 
 # Author: Max Grover and Zach Sherman
