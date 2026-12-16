@@ -27,13 +27,21 @@ cmweather requires Python 3.11 or newer and can be installed in the following wa
 
     .. tab-item:: conda
 
-        Using the `conda <https://conda.io/>`__ package manager that comes with the
-        Anaconda/Miniconda/Mamba distribution. The conda package is published by
-        conda-forge:
+        Using `conda <https://conda.io/>`__. The package is published on conda-forge.
+        Mamba accepts the same command with ``mamba`` in place of ``conda``.
 
         .. code:: bash
 
-            $ mamba install cmweather --channel conda-forge
+            $ conda install --channel conda-forge cmweather
+
+    .. tab-item:: pixi
+
+        Using `pixi <https://pixi.sh/>`__, which installs the conda-forge package
+        into the current Pixi project:
+
+        .. code:: bash
+
+            $ pixi add cmweather
 
     .. tab-item:: pip
 

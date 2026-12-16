@@ -31,7 +31,13 @@ pip install cmweather
 ```
 
 ```bash
-mamba install -c conda-forge cmweather
+conda install -c conda-forge cmweather
+```
+
+Mamba uses the same package: `mamba install -c conda-forge cmweather`.
+
+```bash
+pixi add cmweather
 ```
 
 Releases from this repository publish to PyPI. The conda-forge package is built by the [cmweather feedstock](https://github.com/conda-forge/cmweather-feedstock).
