@@ -1,0 +1,46 @@
+.cmweather-cmaps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+}
+
+.cmweather-cmap {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.cmweather-cmap__name {
+  text-align: right;
+  font-weight: 600;
+}
+
+.cmweather-cmap img {
+  display: block;
+  width: 100%;
+  height: 1.7rem;
+  object-fit: fill;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  filter: none;
+  /* Visible on both the light page and the dark page. */
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+
+/* Dark mode otherwise puts notebook HTML and images on a light panel and
+   dims them. These bars should use the page background in either mode. */
+html[data-theme="dark"] .bd-content div.cell_output .text_html:has(.cmweather-cmaps),
+html[data-theme="dark"] .bd-content div.cell_output .cmweather-cmap img {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: inherit;
+  filter: none !important;
+  padding: 0 !important;
+}

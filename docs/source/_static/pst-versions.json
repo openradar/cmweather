@@ -6,6 +6,6 @@
   {
     "version": "stable",
     "url": "https://cmweather.readthedocs.io/en/stable/",
-    "is_latest": true
+    "preferred": true
   }
 ]

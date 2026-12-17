@@ -1,10 +1,85 @@
-[build-system]
-requires = ["setuptools>=45", "wheel", "setuptools_scm>=6.2"]
+[project]
+name = "cmweather"
+description = "A library of useful colormaps when visualizing weather and climate data, with numerous color vision deficiency friendly options"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+maintainers = [{ name = "Open Radar Community", email = "mgrover@anl.gov" }]
+requires-python = ">=3.11"
+keywords = ["cmweather"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Natural Language :: English",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Scientific/Engineering",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Science/Research",
+]
+dependencies = [
+  "numpy",
+  "matplotlib>=3.8",
+]
+dynamic = ["version"]
 
-[tool.black]
-line-length = 100
-target-version = ['py38']
-skip-string-normalization = true
+[project.urls]
+Homepage = "https://github.com/openradar/cmweather"
+Documentation = "https://cmweather.readthedocs.io"
+Source = "https://github.com/openradar/cmweather"
+Tracker = "https://github.com/openradar/cmweather/issues"
+
+[dependency-groups]
+test = [
+  "pytest",
+  "pytest-cov",
+]
+dev = [
+  { include-group = "test" },
+  "pre-commit",
+  "ruff==0.17.7",
+]
+docs = [
+  "ablog",
+  "arm-pyart",
+  "colorspacious",
+  "ipykernel",
+  "ipython",
+  "myst-nb",
+  "myst-parser",
+  "nbsphinx",
+  "netcdf4",
+  "numpydoc",
+  "open-radar-data",
+  "pooch",
+  "pydata-sphinx-theme>=0.15",
+  "sphinx",
+  "sphinx-copybutton",
+  "sphinx-design",
+  "sphinx-gallery",
+  "sphinxext-opengraph",
+  "xarray",
+]
+
+[build-system]
+requires = ["setuptools>=77", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+version_scheme = "post-release"
+local_scheme = "node-and-date"
+
+[tool.setuptools.packages.find]
+include = ["cmweather*"]
+
+[tool.setuptools.package-data]
+cmweather = ["*.txt"]
+
+[tool.uv]
+default-groups = ["dev"]
 
 [tool.pytest.ini_options]
 console_output_style = "count"
@@ -13,54 +88,39 @@ markers = "network: tests requiring a network connection"
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
-builtins = ["ellipsis"]
-# Exclude a variety of commonly ignored directories.
-exclude = [
-    ".bzr",
-    ".direnv",
-    ".eggs",
-    ".git",
-    ".hg",
-    ".mypy_cache",
-    ".nox",
-    ".pants.d",
-    ".ruff_cache",
-    ".svn",
-    ".tox",
-    ".venv",
-    "__pypackages__",
-    "_build",
-    "buck-out",
-    "build",
-    "dist",
-    "node_modules",
-    "venv",
-]
-per-file-ignores = {}
+target-version = "py311"
+
+[tool.ruff.format]
+# The previous Black config left existing quotes unchanged.
+quote-style = "preserve"
+
+[tool.ruff.lint]
 # E402: module level import not at top of file
-# E501: line too long - let black worry about that
+# E501: line length is enforced by the formatter
 # E731: do not assign a lambda expression, use a def
 ignore = [
-    "E402",
-    "E501",
-    "E731",
+  "E402",
+  "E501",
+  "E731",
 ]
 select = [
-    # Pyflakes
-    "F",
-    # Pycodestyle
-    "E",
-    "W",
-    # isort
-    "I",
-    # Pyupgrade
-    "UP",
+  # Pyflakes
+  "F",
+  # Pycodestyle
+  "E",
+  "W",
+  # isort
+  "I",
+  # Pyupgrade
+  "UP",
 ]
 
+[tool.ruff.lint.per-file-ignores]
+# Notebooks import cmweather for colormap registration.
+"*.ipynb" = ["F401", "I001"]
 
-[tool.ruff.mccabe]
+[tool.ruff.lint.mccabe]
 max-complexity = 18
 
-[tool.ruff.isort]
+[tool.ruff.lint.isort]
 known-first-party = ["cmweather"]

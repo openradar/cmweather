@@ -138,11 +138,7 @@ locals().update(cmap_d)
 
 # register the colormaps so that can be accessed with the names pyart_XXX
 for name, cmap in cmap_d.items():
-    # Matplotlib 3.6.0 colormap registering changed.
-    try:
-        mpl.colormaps.register(name=name, cmap=cmap, force=True)
-    except AttributeError:
-        mpl.cm.register_cmap(name=name, cmap=cmap)
+    mpl.colormaps.register(name=name, cmap=cmap, force=True)
 
 
 def _get_cmap_gallery_html(cmaps, sort_d=False):
@@ -175,22 +171,18 @@ def _get_cmap_gallery_html(cmaps, sort_d=False):
         png_base64 = base64.b64encode(png_bytes).decode('ascii')
 
         return (
-            '<div style="vertical-align: middle;">'
-            f'<strong>{cmap.name}</strong> '
-            '</div>'
-            '<div class="cmap"><img '
+            '<div class="cmweather-cmap">'
+            f'<strong class="cmweather-cmap__name">{cmap.name}</strong>'
+            '<img class="dark-light" '
             f'alt="{cmap.name} colormap" '
             f'title="{cmap.name}" '
-            'style="border: 1px solid #555;" '
-            f'src="data:image/png;base64,{png_base64}"></div>'
+            f'src="data:image/png;base64,{png_base64}">'
+            '</div>'
         )
 
     cm_names = [cnm for cnm in cmaps.keys() if not cnm.endswith('_r')]
     if sort_d:
         cm_names.sort()
 
-    html_str = ''
-    for cm_name in cm_names:
-        html_str += _get_cmap_div(cmaps[cm_name])
-
-    return html_str
+    rows = ''.join(_get_cmap_div(cmaps[cm_name]) for cm_name in cm_names)
+    return f'<div class="cmweather-cmaps">{rows}</div>'

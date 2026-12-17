@@ -7,6 +7,7 @@ This is an example of using both HomeyerRainbow and ChaseSpectral CVD friendly
 colormaps for a convective system in Oklahoma.
 
 """
+
 print(__doc__)
 
 # Author: Zach Sherman
