@@ -7,18 +7,16 @@ This is an example of some of the CVD friendly colormaps in cmweather,
 and how to add them to your own plots.
 
 """
+
 print(__doc__)
 
 # Author: Max Grover and Zach Sherman
 # License: BSD 3 clause
 
-import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 
 import cmweather  # noqa
-
-matplotlib.rcParams.update({'font.family': 'Arial'})
 
 ######################################
 # **Plot the available colormaps**
@@ -32,40 +30,30 @@ gradient = np.vstack((gradient, gradient))
 
 
 def plot_color_gradients(cmap_category, cmap_list):
-    # Create figure and adjust figure height to number of colormaps
+    # One readable swatch per colormap. The category title sits above the bars
+    # so it does not collide with the first swatch.
     nrows = len(cmap_list)
-    figh = 0.35 + 0.15 + (nrows + (nrows - 1) * 0.1) * 0.22
-    fig, axs = plt.subplots(nrows=nrows, figsize=(6.4, figh))
-    fig.subplots_adjust(top=1 - 0.35 / figh, bottom=0.15 / figh, left=0.4, right=0.99)
+    fig, axs = plt.subplots(
+        nrows=nrows,
+        figsize=(7.2, 0.55 * nrows + 0.8),
+        squeeze=False,
+        layout='constrained',
+    )
+    fig.suptitle(cmap_category, fontsize=13)
 
-    axs[0].set_title(cmap_category, fontsize=14)
-
-    for ax, cmap_name in zip(axs, cmap_list):
-        ax.imshow(gradient, aspect='auto', cmap=f"{cmap_name}")
-        if cmap_name == 'plasmidis':
-            ax.text(
-                -0.01,
-                0.5,
-                f"{'plasmidis'}",
-                va='center',
-                ha='right',
-                fontsize=10,
-                transform=ax.transAxes,
-            )
-        else:
-            ax.text(
-                -0.01,
-                0.5,
-                f"{cmap_name}",
-                va='center',
-                ha='right',
-                fontsize=10,
-                transform=ax.transAxes,
-            )
-
-    # Turn off *all* ticks & spines, not just the ones with colormaps.
-    for ax in axs:
+    for ax, cmap_name in zip(axs.ravel(), cmap_list):
+        ax.imshow(gradient, aspect='auto', cmap=cmap_name)
         ax.set_axis_off()
+        ax.text(
+            -0.02,
+            0.5,
+            cmap_name,
+            va='center',
+            ha='right',
+            fontsize=11,
+            transform=ax.transAxes,
+            clip_on=False,
+        )
 
 
 ######################################
@@ -80,7 +68,6 @@ def plot_color_gradients(cmap_category, cmap_list):
 #
 # These CVD colormaps were created for equivalent reflectivity factor.
 
-(r'$H_{2}$')
 plot_color_gradients(
     r'CVD-Friendly $Z_{e}$ Colormaps',
     ['LangRainbow12', 'HomeyerRainbow', 'ChaseSpectral', 'SpectralExtended'],
