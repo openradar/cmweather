@@ -1,6 +1,6 @@
 # cmweather
 
-[![CI Status](https://github.com/openradar/cmweather/actions/workflows/ci.yaml/badge.svg)](https://github.com/openradar/cmweather/actions/workflows/ci.yaml) [![code-style](https://github.com/openradar/cmweather/actions/workflows/linting.yaml/badge.svg)](https://github.com/openradar/cmweather/actions/workflows/linting.yaml) [![CodeCov](https://img.shields.io/codecov/c/github/openradar/cmweather.svg?style=for-the-badge)](https://codecov.io/gh/openradar/cmweather)[![Conda Package](https://anaconda.org/conda-forge/cmweather/badges/version.svg)](https://anaconda.org/conda-forge/cmweather)
+[![CI Status](https://github.com/openradar/cmweather/actions/workflows/ci.yaml/badge.svg)](https://github.com/openradar/cmweather/actions/workflows/ci.yaml) [![CodeCov](https://img.shields.io/codecov/c/github/openradar/cmweather.svg?style=for-the-badge)](https://codecov.io/gh/openradar/cmweather) [![Conda Package](https://anaconda.org/conda-forge/cmweather/badges/version.svg)](https://anaconda.org/conda-forge/cmweather)
 
 ## Motivation
 
@@ -20,30 +20,39 @@ Thyng, K. M., C. A. Greene, R. D. Hetland, H. M. Zimmerle, and S. F. DiMarco, 20
 
 ## Installation
 
-cmweather can be found on both PyPI and conda-forge, installable using
+cmweather requires Python 3.11 or newer. It is published on PyPI and conda-forge.
 
 ```bash
-mamba install cmweather
+uv add cmweather
 ```
-
-or
 
 ```bash
 pip install cmweather
 ```
 
-### Development Installation
+```bash
+conda install -c conda-forge cmweather
+```
 
-For a development install, do the following in the repository directory:
+Mamba uses the same package: `mamba install -c conda-forge cmweather`.
 
 ```bash
-conda env update -f ci/environment.yml
-conda activate cmweather-dev
-python -m pip install -e .
+pixi add cmweather
 ```
 
-Also, please install `pre-commit` hooks from the root directory of the created project by running:
+Releases from this repository publish to PyPI. The conda-forge package is built by the [cmweather feedstock](https://github.com/conda-forge/cmweather-feedstock).
 
+### Development Installation
+
+From the repository directory:
+
+```bash
+uv sync
+uv run pre-commit install
 ```
-pre-commit install
+
+`uv sync` creates a virtual environment and installs cmweather in editable mode. Run the tests with `uv run pytest`. Build the docs with:
+
+```bash
+uv run --group docs sphinx-build -b html docs/source docs/_build/html
 ```

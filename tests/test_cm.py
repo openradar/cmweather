@@ -1,5 +1,4 @@
-""" Unit Tests for cmweather's cm.py module. """
-
+"""Unit Tests for cmweather's cm.py module."""
 
 import matplotlib
 

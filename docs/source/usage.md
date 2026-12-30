@@ -11,20 +11,37 @@ kernelspec:
 
 ## Installing cmweather
 
-cmweather can be installed in three ways:
+cmweather requires Python 3.11 or newer and can be installed in the following ways:
 
 ```{eval-rst}
 
 .. tab-set::
 
-    .. tab-item:: conda
+    .. tab-item:: uv
 
-        Using the `conda <https://conda.io/>`__ package manager that comes with the
-        Anaconda/Miniconda/Mamba distribution:
+        Using `uv <https://docs.astral.sh/uv/>`__:
 
         .. code:: bash
 
-            $ mamba install cmweather --channel conda-forge
+            $ uv add cmweather
+
+    .. tab-item:: conda
+
+        Using `conda <https://conda.io/>`__. The package is published on conda-forge.
+        Mamba accepts the same command with ``mamba`` in place of ``conda``.
+
+        .. code:: bash
+
+            $ conda install --channel conda-forge cmweather
+
+    .. tab-item:: pixi
+
+        Using `pixi <https://pixi.sh/>`__, which installs the conda-forge package
+        into the current Pixi project:
+
+        .. code:: bash
+
+            $ pixi add cmweather
 
     .. tab-item:: pip
 
@@ -42,7 +59,7 @@ cmweather can be installed in three ways:
 
             $ git clone https://github.com/openradar/cmweather
             $ cd cmweather
-            $ python -m pip install -e .
+            $ uv sync
 ```
 
 ## Use cmweather In Your Scripts/Notebooks
