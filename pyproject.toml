@@ -1,5 +1,50 @@
+[project]
+name = "cmweather"
+description = "A library of useful colormaps when visualizing weather and climate data, with numerous color vision deficiency friendly options"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+maintainers = [{ name = "Open Radar Community", email = "mgrover@anl.gov" }]
+requires-python = ">=3.11"
+keywords = ["cmweather"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Natural Language :: English",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Scientific/Engineering",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Science/Research",
+]
+dependencies = [
+  "numpy",
+  "matplotlib>=3.8",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/openradar/cmweather"
+Documentation = "https://cmweather.readthedocs.io"
+Source = "https://github.com/openradar/cmweather"
+Tracker = "https://github.com/openradar/cmweather/issues"
+
 [build-system]
-requires = ["setuptools>=45", "wheel", "setuptools_scm>=6.2"]
+requires = ["setuptools>=77", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+version_scheme = "post-release"
+local_scheme = "node-and-date"
+
+[tool.setuptools.packages.find]
+include = ["cmweather*"]
+
+[tool.setuptools.package-data]
+cmweather = ["*.txt"]
 
 [tool.black]
 line-length = 100
