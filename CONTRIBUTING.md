@@ -66,9 +66,7 @@ without using a local copy. This can be convenient for small fixes.
 > Build the documentation locally with the following command:
 >
 > ```bash
-> $ conda env update -f ci/environment.yml
-> $ cd docs
-> $ make html
+> $ uv run --group docs sphinx-build -b html docs/source docs/_build/html
 > ```
 >
 > The built documentation should be available in the `docs/_build/`.
@@ -90,16 +88,16 @@ without using a local copy. This can be convenient for small fixes.
    ```
    $ git clone git@github.com:YOUR_GITHUB_USERNAME/cmweather.git
    $ cd cmweather
-   # now, to fix a bug or add feature create your own branch off "master":
+   # now, to fix a bug or add feature create your own branch off "main":
 
-   $ git checkout -b your-bugfix-feature-branch-name master
+   $ git checkout -b your-bugfix-feature-branch-name main
    ```
 
 3. Install [pre-commit](https://pre-commit.com) and its hook on the cmweather repo:
 
    ```
-   $ pip install --user pre-commit
-   $ pre-commit install
+   $ uv sync
+   $ uv run pre-commit install
    ```
 
    Afterwards `pre-commit` will run whenever you commit.
@@ -107,10 +105,10 @@ without using a local copy. This can be convenient for small fixes.
    <https://pre-commit.com/> is a framework for managing and maintaining multi-language pre-commit hooks
    to ensure code-style and code formatting is consistent.
 
-4. Install dependencies into a new conda environment:
+4. Install the documentation tools when you need to build the docs:
 
    ```
-   $ conda env update -f ci/environment.yml
+   $ uv sync --group docs
    ```
 
 5. Run all the tests
@@ -118,11 +116,10 @@ without using a local copy. This can be convenient for small fixes.
    Now running tests is as simple as issuing this command:
 
    ```
-   $ conda activate sandbox-devel
-   $ pytest --junitxml=test-reports/junit.xml --cov=./ --verbose
+   $ uv run pytest
    ```
 
-   This command will run tests via the "pytest" tool against the latest Python version.
+   This command runs the tests with pytest.
 
 6. You can now edit your local working copy and run the tests again as necessary. Please follow PEP-8 for naming.
 
@@ -142,5 +139,5 @@ without using a local copy. This can be convenient for small fixes.
    compare: your-branch-name
 
    base-fork: openradar/cmweather
-   base: master
+   base: main
    ```

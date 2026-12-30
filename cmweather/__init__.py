@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# flake8: noqa
+# ruff: noqa
 """
 Creating plots of Radar and Grid fields.
 
@@ -61,6 +61,7 @@ Colorblind friendly
     * turbone
 
 """
+
 from importlib.metadata import version, PackageNotFoundError
 from . import cm, cm_colorblind  # noqa
 
