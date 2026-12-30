@@ -1,76 +1,83 @@
 name: CI
+
 on:
+  pull_request:
   push:
     branches:
-      - 'main'
-  pull_request:
-    branches:
-      - '*'
-  schedule:
-    - cron: '0 0 * * *' # Daily “At 00:00”
-  workflow_dispatch: # allows you to trigger manually
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    name: Build (${{ matrix.python-version }}, ${{ matrix.os }})
-    if: github.repository == 'openradar/cmweather'
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        shell: bash -l {0}
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - name: Install the dev environment
+        run: uv sync --frozen --only-group dev
+      - name: Ruff
+        run: |
+          uv run --frozen ruff check
+          uv run --frozen ruff format --check
+
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        os: ['ubuntu-latest']
-        python-version: ['3.8', '3.9', '3.10', '3.11']
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+      PYTHON_VERSION: ${{ matrix.python-version }}
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # Fetch all history for all branches and tags.
-      - name: Set environment variables
-        run: |
-          if [[ ${{ matrix.os }} == windows* ]] ;
-          then
-            echo "CONDA_ENV_FILE=ci/environment-windows.yml" >> $GITHUB_ENV
-          else
-            echo "CONDA_ENV_FILE=ci/environment.yml" >> $GITHUB_ENV
-
-          fi
-          echo "PYTHON_VERSION=${{ matrix.python-version }}" >> $GITHUB_ENV
-      - name: Cache conda
-        uses: actions/cache@v2
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          path: ~/conda_pkgs_dir
-          key: ${{ runner.os }}-conda-py${{ matrix.python-version }}-${{
-            hashFiles('ci/requirements/**.yml') }}
-
-      - name: Fetch all history for all tags and branches
-        run: |
-          git fetch --prune
-
-      - uses: mamba-org/setup-micromamba@v1
+          enable-cache: true
+      - name: Install test dependencies
+        run: uv sync --frozen --only-group test
+      - name: Run tests
+        run: uv run --frozen pytest
+      - name: Upload coverage to Codecov
+        if: env.CODECOV_TOKEN != ''
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
-          environment-file: ci/environment.yml
-          activate-environment: cmweather-dev
-          cache-downloads: true
-          python-version: ${{ matrix.python-version }}
-
-      - name: Set up conda environment
-        shell: bash -l {0}
-        run: |
-          python -m pip install -e .
-          conda list
-
-      - name: Run Tests
-        shell: bash -l {0}
-        run: |
-          pytest --cov=./ --cov-report=xml
-
-      - name: Upload code coverage to Codecov
-        uses: codecov/codecov-action@v1
-        with:
-          file: ./coverage.xml
+          token: ${{ env.CODECOV_TOKEN }}
+          files: ./coverage.xml
           flags: unittests
           env_vars: RUNNER_OS,PYTHON_VERSION
           name: codecov-umbrella
           fail_ci_if_error: false
+
+  package:
+    name: Build distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - name: Build and check the package
+        run: |
+          uv build
+          uvx twine check dist/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/*

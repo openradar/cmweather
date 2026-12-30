@@ -138,11 +138,7 @@ locals().update(cmap_d)
 
 # register the colormaps so that can be accessed with the names pyart_XXX
 for name, cmap in cmap_d.items():
-    # Matplotlib 3.6.0 colormap registering changed.
-    try:
-        mpl.colormaps.register(name=name, cmap=cmap, force=True)
-    except AttributeError:
-        mpl.cm.register_cmap(name=name, cmap=cmap)
+    mpl.colormaps.register(name=name, cmap=cmap, force=True)
 
 
 def _get_cmap_gallery_html(cmaps, sort_d=False):
