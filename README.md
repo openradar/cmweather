@@ -20,17 +20,27 @@ Thyng, K. M., C. A. Greene, R. D. Hetland, H. M. Zimmerle, and S. F. DiMarco, 20
 
 ## Installation
 
-cmweather can be found on both PyPI and conda-forge, installable using
+cmweather requires Python 3.11 or newer. It is published on PyPI and conda-forge.
 
 ```bash
-mamba install cmweather
+uv add cmweather
 ```
-
-or
 
 ```bash
 pip install cmweather
 ```
+
+```bash
+conda install -c conda-forge cmweather
+```
+
+Mamba uses the same package: `mamba install -c conda-forge cmweather`.
+
+```bash
+pixi add cmweather
+```
+
+Releases from this repository publish to PyPI. The conda-forge package is built by the [cmweather feedstock](https://github.com/conda-forge/cmweather-feedstock).
 
 ### Development Installation
 
